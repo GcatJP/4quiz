@@ -7,6 +7,9 @@
      sentence       jumble the words of a sentence      items: [{ text, img? }]
      spell          tap letters to spell a word         items: [{ word, img? }]
      colorSentence  build the question, then choose the answer sentence
+     (spell also takes  extra:true  = one spare letter, shuffle:true, count:N)
+     (choose items take  say  and  full  = what is read aloud)
+     numbers        hear a number, tap it from 4 choices   { min, max, count }
    Every step also takes:  label, en, jp  (text on its intro screen)
    ============================================================ */
 const Quiz = (() => {
@@ -353,9 +356,16 @@ const Quiz = (() => {
     );
     ask();
   }
+  // a random letter that is NOT in the word (the spare tile in spelling rounds: extra:true)
+  function extraLetter(word) {
+    const used = word.toLowerCase();
+    const spare = ALPHA.filter((x) => used.indexOf(x) < 0);
+    return spare[Math.floor(Math.random() * spare.length)];
+  }
   /* Round: sentence jumble (words) or spelling (letters) */
   function runItems(st, done, letters) {
-    const items = st.items;
+    // optional: shuffle:true picks the items in random order, count:N uses only N of them
+    const items = st.shuffle ? shuffle(st.items).slice(0, st.count || st.items.length) : st.items;
     const s = screen();
     const h = hud(s, st.label, items.length);
     const { row, mid } = heroesRow();
@@ -374,7 +384,7 @@ const Quiz = (() => {
       if (st.caption) card.append(el("div", "prompt-cap", st.caption));
       mid.replaceChildren(card);
       bottom.replaceChildren(
-               jumble(tokens, { letters, finish: text, extras: it.extras }, () => {
+               jumble(tokens, { letters, finish: text, extras: it.extras || (letters && st.extra ? [extraLetter(text)] : undefined) }, () => {
           i++;
           show();
         })
@@ -757,13 +767,14 @@ const Quiz = (() => {
     const ask = () => {
       if (i >= qs.length) return done();
       const q = qs[i];
+      const spoken = (q.say || q.q).replace(/_+/g, " ... ");
       let locked = false;
       h.set(i);
       const wrap = el("div", "blob-wrap");
       if (q.img) wrap.append(blob(q, true));
       const card = el("div", "prompt");
       if (q.img) card.append(wrap);
-      card.append(speaker(q.q), el("div", "prompt-cap", q.q));
+      card.append(speaker(spoken), el("div", "prompt-cap", q.q));
       mid.replaceChildren(card);
 
       const pills = el("div", "pills");
@@ -777,7 +788,7 @@ const Quiz = (() => {
             if (q.img) wrap.append(tick());
             sfx.good();
             cheer();
-            say(text);
+            say(q.full || text);
             setTimeout(() => {
               i++;
               ask();
@@ -792,7 +803,7 @@ const Quiz = (() => {
         pills.append(b);
       });
       bottom.replaceChildren(pills);
-      setTimeout(() => say(q.q), 300);
+      setTimeout(() => say(spoken), 300);
     };
     ask();
   }
@@ -886,6 +897,102 @@ const Quiz = (() => {
     };
     showWord();
   }
+  /* Round: hear a number, tap it from 4 choices.  Config: min, max (default 1-100),
+     count (default 8 questions, spread evenly across the range) */
+  const NUM_ONES = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+    "eighteen", "nineteen",
+  ];
+  const NUM_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  const numWords = (n) =>
+    n === 100
+      ? "one hundred"
+      : n < 20
+      ? NUM_ONES[n]
+      : NUM_TENS[Math.floor(n / 10)] + (n % 10 ? "-" + NUM_ONES[n % 10] : "");
+
+  // 3 wrong answers that are easy to confuse with n (13/30, 16/61, 25/35, 24/23 ...)
+  function numChoices(n, lo, hi) {
+    const ok = (x) => x >= lo && x <= hi && x !== n;
+    const special = [];
+    if (n >= 13 && n <= 19) special.push((n - 10) * 10); // thirteen -> thirty
+    if (n % 10 === 0 && n >= 30 && n <= 90) special.push(n / 10 + 10); // thirty -> thirteen
+    if (n >= 10 && n < 100) special.push(parseInt(String(n).split("").reverse().join(""), 10)); // 16 -> 61
+    const near = [n - 1, n + 1, n - 10, n + 10];
+    const out = [];
+    shuffle(special.filter(ok))
+      .concat(shuffle(near.filter(ok)))
+      .forEach((x) => {
+        if (out.length < 3 && out.indexOf(x) < 0) out.push(x);
+      });
+    let guard = 0;
+    while (out.length < 3 && guard++ < 500) {
+      const x = lo + Math.floor(Math.random() * (hi - lo + 1));
+      if (ok(x) && out.indexOf(x) < 0) out.push(x);
+    }
+    return out;
+  }
+
+  function runNumbers(st, done) {
+    const lo = st.min != null ? st.min : 1;
+    const hi = st.max != null ? st.max : 100;
+    const total = st.count || 8;
+    const size = (hi - lo + 1) / total;
+    const targets = shuffle(
+      Array.from({ length: total }, (_, k) => {
+        const a = Math.ceil(lo + k * size);
+        const b = Math.min(hi, Math.max(a, Math.ceil(lo + (k + 1) * size) - 1));
+        return a + Math.floor(Math.random() * (b - a + 1));
+      })
+    );
+    const s = screen();
+    const h = hud(s, st.label, targets.length);
+    const { row, mid } = heroesRow();
+    const bottom = el("div", "bottom");
+    s.append(row, bottom);
+    let i = 0;
+
+    const ask = () => {
+      if (i >= targets.length) return done();
+      const n = targets[i];
+      let locked = false;
+      h.set(i);
+      const cap = el("div", "prompt-cap", st.caption || "Listen and tap the number!");
+      const card = el("div", "prompt");
+      card.append(speaker(() => numWords(n)), cap);
+      mid.replaceChildren(card);
+
+      const pills = el("div", "pills");
+      shuffle([n].concat(numChoices(n, lo, hi))).forEach((x) => {
+        const b = btn(String(x), () => {
+          if (locked || b.classList.contains("gray")) return;
+          if (x === n) {
+            locked = true;
+            right++;
+            b.classList.add("good");
+            cap.textContent = n + " = " + numWords(n);
+            sfx.good();
+            cheer();
+            say(numWords(n));
+            setTimeout(() => {
+              i++;
+              ask();
+            }, 1600);
+          } else {
+            wrong++;
+            b.classList.add("gray");
+            shake();
+            sfx.bad();
+          }
+        }, "wood pill");
+        pills.append(b);
+      });
+      bottom.replaceChildren(pills);
+      setTimeout(() => say(numWords(n)), 300);
+    };
+    ask();
+  }
   const RUN = {
     pick: runPick,
     sentence: (st, d) => runItems(st, d, false),
@@ -898,6 +1005,7 @@ const Quiz = (() => {
                 howmany: runHowMany,
                     choose: runChoose,
                         letterWord: runLetterWord,
+    numbers: runNumbers,
   };
 
   /* ---------- congratulations ---------- */

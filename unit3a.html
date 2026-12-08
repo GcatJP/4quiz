@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 3a Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 3a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <!-- needs the updated quiz.js -->
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: 8 vocabulary words (picture is "images/<img>") */
+      const WORDS = [
+        { id: "beautiful", label: "beautiful", img: "beautiful.png" },
+        { id: "new", label: "new", img: "new.png" },
+        { id: "loud", label: "loud", img: "loud.png" },
+        { id: "open", label: "open", img: "open.png" },
+        { id: "scary", label: "scary", img: "scary.png" },
+        { id: "old", label: "old", img: "old.png" },
+        { id: "quiet", label: "quiet", img: "quiet.png" },
+        { id: "closed", label: "closed", img: "closed.png" },
+      ];
+
+      /* Round 2: sentence building. 12 in the pool, 6 are used.
+         "extras" = the spare word that is not part of the sentence. */
+      const SENTENCES = [
+        { text: "Sami is loud.", img: "loud.png", extras: ["are"] },
+        { text: "This window is open.", img: "open.png", extras: ["are"] },
+        {
+          text: "These flowers are beautiful.",
+          img: "beautiful.png",
+          extras: ["is"],
+        },
+        { text: "The door is closed.", img: "closed.png", extras: ["are"] },
+        { text: "These shoes are new.", img: "new.png", extras: ["is"] },
+        { text: "Those shoes are old.", img: "old.png", extras: ["is"] },
+        { text: "Kevin is quiet.", img: "quiet.png", extras: ["are"] },
+        { text: "The monster is scary.", img: "scary.png", extras: ["are"] },
+        { text: "My gloves are old.", img: "old.png", extras: ["is"] },
+        {
+          text: "The girl is beautiful.",
+          img: "beautiful.png",
+          extras: ["are"],
+        },
+        { text: "The classroom is quiet.", img: "quiet.png", extras: ["are"] },
+        { text: "That door is open.", img: "open.png", extras: ["are"] },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "These are new!",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 4,
+            items: WORDS,
+          },
+          {
+            type: "sentence",
+            label: "Round 2: Sentences",
+            en: "Tap the words to build the sentence! (One word is extra.)",
+            shuffle: true, // random order
+            count: 6, // 6 sentences from the pool of 12, never repeated
+            items: SENTENCES,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

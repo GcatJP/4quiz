@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 5a Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 5a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: 8 vocabulary words (picture is "images/<id>.png") */
+      const WORDS = [
+        { id: "help", label: "help", img: "help.png" },
+        { id: "buy", label: "buy", img: "buy.png" },
+        { id: "learn", label: "learn", img: "learn.png" },
+        { id: "relax", label: "relax", img: "relax.png" },
+        { id: "practice", label: "practice", img: "practice.png" },
+        { id: "message", label: "message", img: "message.png" },
+        { id: "call", label: "call", img: "call.png" },
+        { id: "work", label: "work", img: "work.png" },
+      ];
+
+      /* Round 2: questions and answers. 12 in the pool, 6 are asked (never repeated).
+         In each "answers" list the first one is correct; the buttons are shuffled.
+         "full" = the whole sentence read aloud after a right answer. */
+      const QUESTIONS = [
+        {
+          q: "What do you like doing?",
+          answers: [
+            "I like calling my friends.",
+            "I like call my friends.",
+            "I'm like calling my friends.",
+            "Yes, I do.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What don't you like doing?",
+          answers: [
+            "I don't like working.",
+            "I don't like work.",
+            "I not like working.",
+            "Yes, I do.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you like working?",
+          answers: ["Yes, I do.", "Yes, I am.", "Yes, I can.", "No, I can't."],
+          correct: 0,
+        },
+        {
+          q: "Do you like messaging your friends?",
+          answers: ["Yes, I do.", "Yes, I am.", "Yes, I can.", "No, I can't."],
+          correct: 0,
+        },
+        {
+          q: "Do you like helping your mom?",
+          answers: ["Yes, I do.", "Yes, I am.", "Yes, I help.", "No, I can't."],
+          correct: 0,
+        },
+        {
+          q: "Do you like learning English?",
+          answers: [
+            "Yes, I do.",
+            "Yes, I am.",
+            "Yes, I learn.",
+            "No, I can't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you like relaxing?",
+          answers: [
+            "Yes, I do.",
+            "Yes, I am.",
+            "Yes, I relax.",
+            "No, I can't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you like practicing the violin?",
+          answers: [
+            "Yes, I do.",
+            "Yes, I am.",
+            "Yes, I practice.",
+            "No, I can't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you like buying clothes?",
+          answers: ["Yes, I do.", "Yes, I am.", "Yes, I buy.", "No, I can't."],
+          correct: 0,
+        },
+        {
+          q: "Do you like calling your friends?",
+          answers: ["Yes, I do.", "Yes, I am.", "Yes, I call.", "No, I can't."],
+          correct: 0,
+        },
+        {
+          q: "I like ___ English.",
+          full: "I like learning English.",
+          answers: ["learning", "learn", "learns", "learned"],
+          correct: 0,
+        },
+        {
+          q: "I like ___ my dog.",
+          full: "I like helping my dog.",
+          answers: ["helping", "help", "helps", "helped"],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "I like relaxing!",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 4,
+            items: WORDS,
+          },
+          {
+            type: "choose",
+            label: "Round 2: Questions",
+            en: "Choose the right answer!",
+            count: 6, // 6 questions from the pool of 12, never repeated
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

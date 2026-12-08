@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 5b Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 5b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: spelling. Every word gets one spare letter (extra: true). */
+      const SPELLING = [
+        { word: "help", img: "help.png" },
+        { word: "learn", img: "learn.png" },
+        { word: "relax", img: "relax.png" },
+        { word: "love", img: "love.png" },
+        { word: "hate", img: "hate.png" },
+      ];
+
+      /* Round 2: questions and answers. 12 in the pool, 6 are asked (never repeated).
+         In each "answers" list the first one is correct; the buttons are shuffled.
+         "full" = the whole sentence read aloud after a right answer. */
+      const QUESTIONS = [
+        {
+          q: "What do you love doing?",
+          answers: [
+            "I love messaging my friends.",
+            "I love message my friends.",
+            "I loves messaging my friends.",
+            "Yes, I do.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What do you hate doing?",
+          answers: [
+            "I hate practicing the violin.",
+            "I hate practice the violin.",
+            "I hates practicing the violin.",
+            "No, I don't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What do you like doing?",
+          answers: [
+            "I like buying clothes.",
+            "I like buy clothes.",
+            "I likes buying clothes.",
+            "Yes, I do.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What don't you like doing?",
+          answers: [
+            "I don't like shopping.",
+            "I don't likes shopping.",
+            "I not like shopping.",
+            "Yes, I do.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you love learning English?",
+          answers: ["Yes, I do.", "Yes, I love.", "Yes, I am.", "No, I'm not."],
+          correct: 0,
+        },
+        {
+          q: "Do you like helping your dog?",
+          answers: ["Yes, I do.", "Yes, I like.", "Yes, I am.", "No, I'm not."],
+          correct: 0,
+        },
+        {
+          q: "Do you like relaxing?",
+          answers: [
+            "No, I don't.",
+            "No, I'm not.",
+            "No, I can't.",
+            "No, I doesn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you hate working?",
+          answers: ["Yes, I do.", "Yes, I hate.", "Yes, I am.", "No, I'm not."],
+          correct: 0,
+        },
+        {
+          q: "I love ___ video games.",
+          full: "I love playing video games.",
+          answers: ["playing", "play", "plays", "played"],
+          correct: 0,
+        },
+        {
+          q: "I hate ___ the violin.",
+          full: "I hate practicing the violin.",
+          answers: ["practicing", "practice", "practiceing", "practices"],
+          correct: 0,
+        },
+        {
+          q: "I like ___ clothes.",
+          full: "I like buying clothes.",
+          answers: ["buying", "buy", "buys", "buyed"],
+          correct: 0,
+        },
+        {
+          q: "I love ___ my friends.",
+          full: "I love messaging my friends.",
+          answers: ["messaging", "message", "messages", "messageing"],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "I love messaging!",
+        steps: [
+          {
+            type: "spell",
+            label: "Round 1: Spelling",
+            en: "Tap the letters to spell the word! (One letter is extra.)",
+            extra: true, // one unused letter in every word
+            shuffle: true,
+            items: SPELLING,
+          },
+          {
+            type: "choose",
+            label: "Round 2: Questions",
+            en: "Choose the right answer!",
+            count: 6, // 6 questions from the pool of 12, never repeated
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

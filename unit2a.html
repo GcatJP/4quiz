@@ -9,44 +9,154 @@
     <meta name="theme-color" content="#30b0c7" />
     <title>Unit 2a Quiz | Adventure Island 4</title>
     <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
   </head>
   <body>
     <h1 class="page-title">Unit 2a Quiz</h1>
     <a class="back-btn" href="index.html">← Back</a>
     <div id="app"></div>
+    <!-- needs the updated quiz.js (spelling extra letter, fill-in questions) -->
     <script src="quiz.js"></script>
     <script>
-      const COLORS = [
-        { id: "red", label: "red", hex: "#e53935" },
-        { id: "yellow", label: "yellow", hex: "#fdd835" },
-        { id: "pink", label: "pink", hex: "#f48fb1" },
-        { id: "green", label: "green", hex: "#66bb6a" },
-        { id: "orange", label: "orange", hex: "#fb8c00" },
-        { id: "purple", label: "purple", hex: "#9575cd" },
-        { id: "blue", label: "blue", hex: "#42a5f5" },
-        { id: "brown", label: "brown", hex: "#8d6e63" },
-        { id: "white", label: "white", hex: "#ffffff" },
-        { id: "black", label: "black", hex: "#212121" },
+      /* Round 1: 8 vocabulary words (picture is "images/<img>", or "images/<id>.png") */
+      const WORDS = [
+        { id: "bee", label: "a bee", img: "bee.png" },
+        { id: "stone", label: "a stone", img: "stone.png" },
+        { id: "road", label: "a road", img: "road.png" },
+        { id: "rainbow", label: "a rainbow", img: "rainbow.png" },
+        { id: "snail", label: "a snail", img: "snail.png" },
+        { id: "bridge", label: "a bridge", img: "bridge.png" },
+        { id: "plant", label: "a plant", img: "plant.png" },
+        { id: "river", label: "a river", img: "river.png" },
+      ];
+
+      /* Round 2, part 1: spelling. Every word gets one spare letter (extra: true). */
+      const SPELLING = [
+        { word: "road", img: "road.png" },
+        { word: "boat", img: "boat.png" },
+        { word: "coat", img: "coat.png" },
+      ];
+
+      /* Round 2, part 2: 9 questions in the pool, 3 are asked (never repeated).
+         In each "answers" list the first one is correct; the buttons are shuffled.
+         "full" = the whole sentence that is read aloud after a right answer. */
+      const QUESTIONS = [
+        {
+          q: "This ___ a bee.",
+          full: "This is a bee.",
+          answers: ["is", "are", "am", "be"],
+          correct: 0,
+        },
+        {
+          q: "These ___ snails.",
+          full: "These are snails.",
+          answers: ["are", "is", "am", "be"],
+          correct: 0,
+        },
+        {
+          q: "That ___ a road.",
+          full: "That is a road.",
+          answers: ["is", "are", "am", "be"],
+          correct: 0,
+        },
+        {
+          q: "Those ___ bridges.",
+          full: "Those are bridges.",
+          answers: ["are", "is", "am", "be"],
+          correct: 0,
+        },
+        {
+          q: "These are ___.",
+          full: "These are plants.",
+          answers: ["plants", "a plant", "plant", "a plants"],
+          correct: 0,
+        },
+        {
+          q: "That is ___.",
+          full: "That is a rainbow.",
+          answers: ["a rainbow", "rainbows", "rainbow", "a rainbows"],
+          correct: 0,
+        },
+        {
+          q: "___ are stones.",
+          full: "These are stones.",
+          answers: ["These", "This", "That", "It"],
+          correct: 0,
+        },
+        {
+          q: "___ is a river.",
+          full: "This is a river.",
+          answers: ["This", "These", "Those", "They"],
+          correct: 0,
+        },
+        {
+          q: "Those are ___.",
+          full: "Those are bridges.",
+          answers: ["bridges", "a bridge", "bridge", "a bridges"],
+          correct: 0,
+        },
       ];
 
       Quiz.start({
         imgPath: "images/",
-        subtitle: "What color is this?",
+        subtitle: "This, that, these, those!",
         steps: [
           {
             type: "pick",
             label: "Round 1",
-            en: "Listen and tap the color!",
-            colors: COLORS,
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 4,
+            items: WORDS,
           },
           {
-            type: "colorSentence",
-            label: "Round 2",
-            en: "Make the sentence!",
-
-            colors: COLORS,
-            count: 6,
-            question: "What color is this?",
+            type: "spell",
+            label: "Round 2: Spelling",
+            en: "Tap the letters to spell the word! (One letter is extra.)",
+            extra: true, // one unused letter in every word
+            shuffle: true,
+            items: SPELLING,
+          },
+          {
+            type: "choose",
+            label: "Round 2: Questions",
+            en: "Choose the right answer!",
+            count: 3,
+            items: QUESTIONS,
           },
         ],
       });

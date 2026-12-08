@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 1b Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer rounds: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 1b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1 vocabulary: 10 picture boxes (image is "images/<id>.png" unless img is given) */
+      const WORDS = [
+        { id: "watch", label: "a watch" },
+        { id: "tree", label: "a tree" },
+        { id: "food", label: "food" },
+        { id: "TV", label: "a TV" },
+        { id: "ride", label: "ride" },
+        { id: "phone", label: "a phone" },
+        { id: "cloud", label: "a cloud" },
+        { id: "student", label: "a student" },
+        { id: "bat", label: "a bat" },
+        { id: "count", label: "count" },
+      ];
+
+      /* Round 2 questions: 9 in the pool. In each "answers" list, index 0 is the
+         correct one (the engine shuffles the buttons). */
+      const QUESTIONS = [
+        {
+          q: "What day is it?",
+          answers: [
+            "It's Monday.",
+            "It's May fifth.",
+            "Yes, it is.",
+            "I like food.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What's the date?",
+          answers: [
+            "It's May fifth.",
+            "It's Monday.",
+            "Yes, I do.",
+            "I can swim.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you have a phone?",
+          answers: ["Yes, I do.", "Yes, I can.", "Yes, it is.", "It's Monday."],
+          correct: 0,
+        },
+        {
+          q: "Can you swim?",
+          answers: [
+            "Yes, I can.",
+            "Yes, I do.",
+            "Yes, I am.",
+            "It's May fifth.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What food do you like?",
+          answers: [
+            "I like pizza.",
+            "Yes, I do.",
+            "I can swim.",
+            "It's Monday.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Whose bat is this?",
+          answers: [
+            "It's my bat.",
+            "Yes, it is.",
+            "I like food.",
+            "It's Monday.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Who is she?",
+          answers: [
+            "She's a student.",
+            "It's a student.",
+            "Yes, she is.",
+            "They're students.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What are they?",
+          answers: [
+            "They're trees.",
+            "It's a tree.",
+            "Yes, they are.",
+            "She's a student.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Where is the dog?",
+          answers: [
+            "It's behind the tree.",
+            "It's a dog.",
+            "Yes, it is.",
+            "She's a student.",
+          ],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Words and questions!",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 5,
+            items: WORDS,
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Listen and choose the answer!",
+            count: 6, // 6 random questions from the pool of 9
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 1b Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Unit 1b: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 1a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Pool of 9 questions. In each "answers" list, index 0 is the correct one
+         (the engine shuffles the buttons, so the right answer moves around). */
+      const QUESTIONS = [
+        {
+          q: "What school do you go to?",
+          answers: [
+            "I go to Snowy Mountain School.",
+            "I'm in grade five.",
+            "I like history.",
+            "I walk and ski.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What grade are you in?",
+          answers: [
+            "I'm in grade five.",
+            "I go to Snowy Mountain School.",
+            "I like history.",
+            "Yes, I have one sister.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What's your favorite subject?",
+          answers: [
+            "I like history.",
+            "I walk and ski.",
+            "I'm in grade five.",
+            "I go to Snowy Mountain School.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How do you go to school?",
+          answers: [
+            "I walk and ski.",
+            "I like history.",
+            "I'm in grade five.",
+            "Yes, I have one sister.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you have any brothers or sisters?",
+          answers: [
+            "Yes, I have one sister and two brothers.",
+            "I walk and ski.",
+            "I like history.",
+            "I'm in grade five.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What's your name?",
+          answers: [
+            "My name is Sami.",
+            "I'm ten years old.",
+            "I'm from Canada.",
+            "I like history.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How old are you?",
+          answers: [
+            "I'm ten years old.",
+            "My name is Sami.",
+            "I like history.",
+            "I walk and ski.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Where are you from?",
+          answers: [
+            "I'm from Canada.",
+            "I'm ten years old.",
+            "My name is Sami.",
+            "I walk and ski.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Where do you live?",
+          answers: [
+            "I live in Japan.",
+            "I'm ten years old.",
+            "My name is Sami.",
+            "I go to Snowy Mountain School.",
+          ],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/", // Sami and Kevin
+        subtitle: "Answer the questions!",
+        steps: [
+          {
+            type: "choose",
+            label: "Round 1",
+            en: "Listen and choose the answer!",
+            count: 6, // 6 random questions from the pool of 9
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

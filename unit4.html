@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 4 Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 4 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: the pool of weather + season pictures; 8 are picked at random each time */
+      const WORDS = [
+        { id: "spring", label: "It's spring", img: "spring.png" },
+        { id: "summer", label: "It's summer", img: "summer.png" },
+        { id: "fall", label: "It's fall", img: "fall.png" },
+        { id: "winter", label: "It's winter", img: "winter.png" },
+        { id: "warm", label: "It's warm", img: "warm.png" },
+        { id: "cool", label: "It's cool", img: "cool.png" },
+        { id: "hot", label: "It's hot", img: "hot4.png" },
+        { id: "cold", label: "It's cold", img: "cold4.png" },
+        { id: "foggy", label: "It's foggy", img: "foggy.png" },
+        { id: "humid", label: "It's humid", img: "humid.png" },
+        { id: "sunny", label: "It's sunny", img: "sunny.png" },
+        { id: "cloudy", label: "It's cloudy", img: "cloudy.png" },
+        { id: "rainy", label: "It's rainy", img: "rainy.png" },
+        { id: "stormy", label: "It's stormy", img: "stormy.png" },
+        { id: "snowy", label: "It's snowy", img: "snowy.png" },
+        { id: "windy", label: "It's windy", img: "windy.png" },
+      ];
+
+      /* Round 2: questions and answers. 12 in the pool, 6 are asked.
+         In each "answers" list the first one is correct; the buttons are shuffled. */
+      const QUESTIONS = [
+        {
+          q: "How is the weather?",
+          answers: [
+            "It is hot and humid.",
+            "It was hot and humid.",
+            "It will be hot and humid.",
+            "I like winter.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How was the weather yesterday?",
+          answers: [
+            "It was foggy and cool.",
+            "It is foggy and cool.",
+            "It will be foggy and cool.",
+            "Because it's foggy.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How will the weather be tomorrow?",
+          answers: [
+            "It will be cold and rainy.",
+            "It was cold and rainy.",
+            "It is cold and rainy.",
+            "I like winter.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How is the weather in spring?",
+          answers: [
+            "It is warm and windy.",
+            "It was warm and windy.",
+            "It will be warm and windy.",
+            "Because it's warm.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What season do you like?",
+          answers: [
+            "I like winter.",
+            "It was winter.",
+            "It will be winter.",
+            "Because it's cold and snowy.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Why do you like winter?",
+          answers: [
+            "Because it's cold and snowy.",
+            "I like winter.",
+            "It is cold and snowy.",
+            "It was cold and snowy.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How is the weather in summer?",
+          answers: [
+            "It is hot and sunny.",
+            "It was hot and sunny.",
+            "It will be hot and sunny.",
+            "Because it's hot.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How will the weather be on Sunday?",
+          answers: [
+            "It will be sunny and warm.",
+            "It was sunny and warm.",
+            "It is sunny and warm.",
+            "I like sunny days.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How was the weather last week?",
+          answers: [
+            "It was stormy and cold.",
+            "It is stormy and cold.",
+            "It will be stormy and cold.",
+            "Because it was stormy.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Why do you like summer?",
+          answers: [
+            "Because it's hot and sunny.",
+            "I like summer.",
+            "It is hot and sunny.",
+            "It was hot and sunny.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How is the weather in fall?",
+          answers: [
+            "It is cool and cloudy.",
+            "It was cool and cloudy.",
+            "It will be cool and cloudy.",
+            "Because it's cool.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How is the weather in winter?",
+          answers: [
+            "It is cold and snowy.",
+            "It was cold and snowy.",
+            "It will be cold and snowy.",
+            "I like winter.",
+          ],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "How is the weather?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 4,
+            count: 8, // 8 random pictures from the pool
+            items: WORDS,
+          },
+          {
+            type: "choose",
+            label: "Round 2: Questions",
+            en: "Choose the right answer!",
+            count: 6, // 6 questions from the pool of 12, never repeated
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
