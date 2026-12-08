@@ -14,8 +14,8 @@ const Quiz = (() => {
     subtitle: "",
     imgPath: "", // folder for the color pngs, e.g. "images/"
     chars: {
-      sami: ["Sami1.png", "Sami2.png"], // [normal, happy]
-      kevin: ["Kevin1.png", "Kevin2.png"],
+      sami: ["Sami1.png", "Sami4.png"], // [normal, happy]
+      kevin: ["Kevin1.png", "Kevin4.png"],
     },
     steps: [],
   };
@@ -228,7 +228,7 @@ const Quiz = (() => {
   function showTitle() {
     const s = screen();
     const sign = el("div", "sign");
-       sign.append(el("div", "sign-title", "Jungle Quiz!"), el("p", "sign-en", cfg.subtitle));
+       sign.append(el("div", "sign-title", "Snow Quiz!"), el("p", "sign-en", cfg.subtitle));
     s.append(heroesRow(sign).row);
     const r = el("div", "btn-row");
     r.append(
@@ -796,6 +796,96 @@ const Quiz = (() => {
     };
     ask();
   }
+    /* Round: hear a letter name, tap it from 3 choices; the letters build a word */
+  const LETTER_NAMES = {
+    a: "ay", b: "bee", c: "see", d: "dee", e: "ee", f: "eff", g: "jee", h: "aitch",
+    i: "eye", j: "jay", k: "kay", l: "el", m: "em", n: "en", o: "oh", p: "pee",
+    q: "cue", r: "are", s: "ess", t: "tee", u: "you", v: "vee", w: "double you",
+    x: "ex", y: "why", z: "zee",
+  };
+  const ALPHA = Object.keys(LETTER_NAMES);
+
+  function runLetterWord(st, done) {
+    const words = shuffle(st.items).slice(0, st.count || 1);
+    const total = words.reduce((n, w) => n + w.word.length, 0);
+    const s = screen();
+    const h = hud(s, st.label, total);
+    const { row, mid } = heroesRow();
+    const bottom = el("div", "bottom");
+    s.append(row, bottom);
+    let wi = 0;
+    let step = 0;
+
+    const showWord = () => {
+      if (wi >= words.length) return done();
+      const it = words[wi];
+      const letters = Array.from(it.word);
+      let pos = 0;
+      let lock = false;
+
+      const card = el("div", "prompt");
+      if (it.img) card.append(blob(it));
+      card.append(
+        speaker(() => LETTER_NAMES[letters[pos]]),
+        el("div", "prompt-cap", st.caption || "Listen and tap the letter!")
+      );
+      mid.replaceChildren(card);
+
+      const box = el("div", "jumble letters");
+      const slots = el("div", "slots");
+      const pool = el("div", "pool");
+      letters.forEach(() => slots.append(el("div", "slot")));
+      box.append(slots, pool);
+      bottom.replaceChildren(box);
+
+      const offer = () => {
+        pool.replaceChildren();
+        const target = letters[pos];
+        const others = shuffle(ALPHA.filter((x) => x !== target)).slice(0, 2);
+        shuffle([target, ...others]).forEach((L) => {
+          const b = btn(L.toUpperCase() + L, () => {
+            if (lock || b.classList.contains("gray")) return;
+            if (L === target) {
+              lock = true;
+              right++;
+              const sl = slots.children[pos];
+              sl.textContent = L;
+              sl.classList.add("filled");
+              sfx.tap();
+              pos++;
+              step++;
+              h.set(step);
+              if (pos === letters.length) {
+                pool.replaceChildren();
+                sfx.good();
+                cheer();
+                say(it.word);
+                setTimeout(() => {
+                  wi++;
+                  showWord();
+                }, 1800);
+              } else {
+                setTimeout(() => {
+                  lock = false;
+                  offer();
+                }, 500);
+              }
+            } else {
+              wrong++;
+              b.classList.add("gray");
+              shake();
+              sfx.bad();
+            }
+          }, "wood tile");
+          pool.append(b);
+        });
+        setTimeout(() => say(LETTER_NAMES[target]), 300);
+      };
+      h.set(step);
+      offer();
+    };
+    showWord();
+  }
   const RUN = {
     pick: runPick,
     sentence: (st, d) => runItems(st, d, false),
@@ -807,12 +897,13 @@ const Quiz = (() => {
             yesno: runYesNo,
                 howmany: runHowMany,
                     choose: runChoose,
+                        letterWord: runLetterWord,
   };
 
   /* ---------- congratulations ---------- */
   function confetti() {
     const c = el("div", "confetti");
-    const bits = ["🍃", "🌿", "⭐", "🍌", "🌺"];
+    const bits = ["❄️", "⭐", "☃️", "❅", "🏔️"];
     for (let i = 0; i < 30; i++) {
       const sp = el("span", "", bits[i % bits.length]);
       sp.style.left = Math.random() * 100 + "%";

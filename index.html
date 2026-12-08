@@ -12,19 +12,31 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    <meta name="apple-mobile-web-app-title" content="Island Quiz 2" />
-    <meta name="theme-color" content="#2f8a38" />
+    <meta name="apple-mobile-web-app-title" content="Island Quiz 4" />
+    <meta name="theme-color" content="#30b0c7" />
 
-    <title>Adventure Island 2 Quiz</title>
+    <title>Adventure Island 4 Quiz</title>
     <style>
       :root {
-        --wood-light: #c08a52;
-        --wood: #8d5a2b;
-        --wood-dark: #4e2f14;
-        --wood-shadow: #3b2210;
-        --white: #fffdf8;
-        --leaves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ffffff' fill-opacity='.06'%3E%3Cpath d='M20 40C40 0 80 10 70 50 50 70 25 60 20 40Z'/%3E%3Cpath d='M100 110C130 80 165 100 150 140 125 155 105 140 100 110Z'/%3E%3Cpath d='M10 130C25 105 55 115 50 145 35 158 15 150 10 130Z'/%3E%3C/g%3E%3C/svg%3E");
-        --vine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M0 10C40 24 80 0 120 12S200 24 240 10' fill='none' stroke='%23144d1c' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M50 16C42 46 58 68 50 100' fill='none' stroke='%23236b2c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M172 18C180 42 164 64 172 90' fill='none' stroke='%23236b2c' stroke-width='4' stroke-linecap='round'/%3E%3Cg fill='%2343a047' stroke='%231b5e20' stroke-width='1.5'%3E%3Cellipse cx='40' cy='54' rx='12' ry='6' transform='rotate(-30 40 54)'/%3E%3Cellipse cx='60' cy='76' rx='12' ry='6' transform='rotate(30 60 76)'/%3E%3Cellipse cx='50' cy='104' rx='9' ry='5' transform='rotate(-20 50 104)'/%3E%3Cellipse cx='182' cy='46' rx='12' ry='6' transform='rotate(30 182 46)'/%3E%3Cellipse cx='162' cy='68' rx='12' ry='6' transform='rotate(-30 162 68)'/%3E%3Cellipse cx='172' cy='94' rx='9' ry='5' transform='rotate(20 172 94)'/%3E%3Cellipse cx='112' cy='22' rx='11' ry='5' transform='rotate(40 112 22)'/%3E%3Cellipse cx='14' cy='22' rx='11' ry='5' transform='rotate(-40 14 22)'/%3E%3C/g%3E%3C/svg%3E");
+        --font-chalk:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        --sky: #30b0c7;
+        --btn-face: #28756d;
+        --btn-border: #000000;
+        --btn-text: yellow;
+        --btn-stroke: darkorange;
+        --heading: orange;
+        --heading-stroke: yellow;
+        --snow: #ffffff;
+
+        /* icicles hanging along the top */
+        --icicles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cpath d='M0 0H120V10L112 10 107 44 102 10 90 10 84 30 78 10 66 10 61 52 55 10 42 10 36 36 30 10 18 10 13 28 8 10 0 10Z' fill='%23ffffff' fill-opacity='.95'/%3E%3Cpath d='M0 0H120V8H0Z' fill='%23dff6fb'/%3E%3C/svg%3E");
+
+        /* snow drips on top of each button */
+        --snowcap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='16'%3E%3Cpath d='M0 0H44V7Q39 14 33 7Q28 16 22 8Q16 14 11 7Q5 14 0 7Z' fill='%23ffffff'/%3E%3C/svg%3E");
+
+        /* far and near snowy mountain ranges along the bottom */
+        --mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 220' preserveAspectRatio='none'%3E%3Cpath d='M0 220V120L90 40 140 90 220 20 310 110 380 60 470 130 560 30 650 100 720 70 800 120V220Z' fill='%23267f94'/%3E%3Cpath d='M90 40L62 74 80 68 100 82 112 62Z M220 20L190 58 210 52 228 68 246 50Z M560 30L528 70 548 64 566 80 586 60Z' fill='%23ffffff' fill-opacity='.9'/%3E%3Cpath d='M0 220V170L70 120 130 160 210 90 290 165 360 130 450 180 540 110 620 170 700 125 800 175V220Z' fill='%231f6475'/%3E%3Cpath d='M210 90L186 122 204 118 218 130 234 114Z M540 110L516 142 534 138 548 150 564 134Z M70 120L52 142 66 140 78 150 90 138Z' fill='%23ffffff' fill-opacity='.85'/%3E%3C/svg%3E");
       }
 
       * {
@@ -39,33 +51,72 @@
         width: 100%;
         height: 100dvh;
         overflow: hidden;
-        font-family: "Trebuchet MS", "Verdana", sans-serif;
-        background-color: #2f8a38;
-        background-image:
-          var(--leaves),
-          radial-gradient(
-            circle at 15% 8%,
-            rgba(255, 245, 157, 0.35),
-            transparent 45%
-          ),
-          linear-gradient(180deg, #1f6a2c 0%, #2f8a38 45%, #1b5226 100%);
-        background-size:
-          160px 160px,
-          auto,
-          auto;
+        font-family: var(--font-chalk);
+        background-color: var(--sky);
       }
 
-      /* hanging vines along the top */
+      /* icicles along the top */
       body::before {
         content: "";
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
-        height: 72px;
-        background: var(--vine) repeat-x left top / 144px 72px;
+        height: 60px;
+        background: var(--icicles) repeat-x left top / 120px 60px;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      /* snowy mountains along the bottom, behind the buttons */
+      body::after {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 38vh;
+        background: var(--mountains) no-repeat center bottom / 100% 100%;
         pointer-events: none;
         z-index: 0;
+      }
+
+      /* falling snow */
+      .snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 3;
+      }
+      .flake {
+        position: absolute;
+        top: -10%;
+        color: #fff;
+        text-shadow: 0 0 4px rgba(120, 200, 230, 0.8);
+        animation-name: fall, sway;
+        animation-timing-function: linear, ease-in-out;
+        animation-iteration-count: infinite, infinite;
+        user-select: none;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(115vh);
+        }
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          margin-left: -12px;
+        }
+        50% {
+          margin-left: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .snow {
+          display: none;
+        }
       }
 
       /* layout */
@@ -88,19 +139,16 @@
         justify-content: center;
         gap: clamp(6px, 2vw, 18px);
         flex-shrink: 0;
-        padding: 4px 0 10px;
+        padding: 26px 0 10px;
       }
       h1 {
-        font-family:
-          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-family: var(--font-chalk);
         font-size: clamp(22px, 5.2vw, 46px);
-        color: #fff3c4;
-        text-shadow: 0 3px 0 var(--wood-shadow);
-        background: linear-gradient(180deg, var(--wood-light), var(--wood));
-        border: 4px solid var(--wood-dark);
-        border-radius: 14px;
-        padding: 4px clamp(12px, 3vw, 28px);
-        box-shadow: 0 5px 0 var(--wood-shadow);
+        color: var(--heading);
+        -webkit-text-stroke: 3px var(--heading-stroke);
+        paint-order: stroke fill;
+        letter-spacing: 0.03em;
+        text-shadow: 0 4px 0 rgba(0, 60, 80, 0.35);
         white-space: nowrap;
         text-align: center;
       }
@@ -111,7 +159,7 @@
         object-fit: contain;
       }
 
-      /* grid: portrait 5 columns x 8 rows (38 buttons) */
+      /* grid: portrait 5 columns x 8 rows (39 buttons) */
       .grid {
         flex: 1;
         display: grid;
@@ -129,41 +177,52 @@
         }
       }
 
-      /* wooden unit buttons */
+      /* snow-capped unit buttons */
       .unit-btn {
+        position: relative;
+        overflow: hidden;
         width: 100%;
         height: 100%;
-        background:
-          repeating-linear-gradient(
-            94deg,
-            rgba(0, 0, 0, 0.07) 0 3px,
-            rgba(255, 255, 255, 0.05) 3px 8px
-          ),
-          linear-gradient(180deg, var(--wood-light), var(--wood));
-        color: #fff8e1;
-        text-shadow: 0 2px 0 var(--wood-shadow);
-        border: 3px solid var(--wood-dark);
+        background: var(--btn-face);
+        color: var(--btn-text);
+        -webkit-text-stroke: 3px var(--btn-stroke);
+        paint-order: stroke fill;
+        border: 2px solid var(--btn-border);
         border-radius: clamp(10px, 2vw, 18px);
         box-shadow:
-          0 4px 0 var(--wood-shadow),
-          inset 0 2px 0 rgba(255, 255, 255, 0.25);
-        font-family:
-          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+          0 4px 0 rgba(0, 0, 0, 0.45),
+          inset 0 -6px 0 rgba(0, 0, 0, 0.12);
+        font-family: var(--font-chalk);
         font-size: clamp(18px, 4.2vw, 34px);
         font-weight: bold;
         text-decoration: none;
         display: flex;
         align-items: center;
         justify-content: center;
+        padding-top: 6px;
+        -webkit-user-select: none;
+        user-select: none;
         transition:
           transform 0.1s,
-          box-shadow 0.1s;
+          box-shadow 0.1s,
+          background 0.15s;
+      }
+      .unit-btn::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: 0;
+        right: 0;
+        height: 14px;
+        background: var(--snowcap) repeat-x left top / 44px 16px;
+        pointer-events: none;
       }
       .unit-btn:active {
         transform: translateY(3px);
+        background: #226a63;
         box-shadow:
-          0 1px 0 var(--wood-shadow),
-          inset 0 2px 0 rgba(255, 255, 255, 0.25);
+          0 1px 0 rgba(0, 0, 0, 0.45),
+          inset 0 -6px 0 rgba(0, 0, 0, 0.12);
       }
 
       /* rotate message */
@@ -171,7 +230,7 @@
         display: none;
         position: fixed;
         inset: 0;
-        background: linear-gradient(to bottom, #2f8a38, #1b5226);
+        background: linear-gradient(to bottom, #30b0c7, #1f6475);
         align-items: center;
         justify-content: center;
         flex-direction: column;
@@ -179,10 +238,11 @@
         z-index: 100;
       }
       .rotate-msg p {
-        font-family:
-          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-family: var(--font-chalk);
         font-size: clamp(18px, 4vw, 28px);
-        color: var(--white);
+        color: yellow;
+        -webkit-text-stroke: 3px darkorange;
+        paint-order: stroke fill;
         text-align: center;
         padding: 0 20px;
       }
@@ -197,26 +257,41 @@
     </style>
   </head>
   <body>
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
     <div class="rotate-msg">
       <p>🔄 Please rotate your device to portrait mode!</p>
     </div>
 
     <div class="wrap">
       <div class="header">
-        <img src="images/kevin1.png" class="title-icon" alt="" />
-        <h1>Adventure Island 2</h1>
-        <img src="images/sami1.png" class="title-icon" alt="" />
+        <!-- swap these for your Island 4 characters if you like -->
+        <img
+          src="images/Kevin4.png"
+          class="title-icon"
+          alt=""
+          onerror="this.style.display = 'none'"
+        />
+        <h1>Adventure Island 4</h1>
+        <img
+          src="images/sami4.png"
+          class="title-icon"
+          alt=""
+          onerror="this.style.display = 'none'"
+        />
       </div>
 
       <div class="grid" id="grid"></div>
     </div>
 
     <script>
-      // each label opens quiz<label>.html  (e.g. "2a" -> quiz2a.html)
+      // each label opens unit<label>.html  (e.g. "2a" -> unit2a.html)
+      // edit this list to match the Island 4 units
       const UNITS = [
         "1a",
         "1b",
         "1c",
+        "1d",
         "2a",
         "2b",
         "3a",
@@ -262,6 +337,23 @@
         a.textContent = u;
         grid.appendChild(a);
       });
+
+      // falling snowflakes
+      const snow = document.getElementById("snow");
+      const FLAKES = ["❄", "❅", "❆", "•"];
+      for (let i = 0; i < 26; i++) {
+        const f = document.createElement("span");
+        f.className = "flake";
+        f.textContent = FLAKES[Math.floor(Math.random() * FLAKES.length)];
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.fontSize = 10 + Math.random() * 18 + "px";
+        f.style.opacity = 0.5 + Math.random() * 0.5;
+        const fall = 7 + Math.random() * 9;
+        const sway = 3 + Math.random() * 3;
+        f.style.animationDuration = fall + "s, " + sway + "s";
+        f.style.animationDelay = -Math.random() * fall + "s, 0s";
+        snow.appendChild(f);
+      }
     </script>
   </body>
 </html>
