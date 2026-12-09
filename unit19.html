@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 19 Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 19 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: English and Japanese vocabulary. 14 "how often" phrases from pages 74-75 are in the pool; 8 are picked at random each time. The English is read aloud with the Japanese shown under it, and the student taps the English word card. */
+      const WORDS = [
+        { id: "once_day", label: "once a day", jp: "1日に1回" },
+        { id: "twice_day", label: "twice a day", jp: "1日に2回" },
+        { id: "three_day", label: "three times a day", jp: "1日に3回" },
+        { id: "once_week", label: "once a week", jp: "週に1回" },
+        { id: "twice_week", label: "twice a week", jp: "週に2回" },
+        { id: "three_week", label: "three times a week", jp: "週に3回" },
+        { id: "once_month", label: "once a month", jp: "月に1回" },
+        { id: "twice_month", label: "twice a month", jp: "月に2回" },
+        { id: "three_month", label: "three times a month", jp: "月に3回" },
+        { id: "four_month", label: "four times a month", jp: "月に4回" },
+        { id: "once_year", label: "once a year", jp: "年に1回" },
+        { id: "twice_year", label: "twice a year", jp: "年に2回" },
+        { id: "four_year", label: "four times a year", jp: "年に4回" },
+        { id: "six_year", label: "six times a year", jp: "年に6回" },
+      ];
+
+      /* Round 2: sentence building with "how often". 12 in the pool, 6 are used.
+         "extras" = the spare word that is not part of the sentence. */
+      const SENTENCES = [
+        { text: "I read twice a week.", extras: ["once"] },
+        { text: "I play video games once a day.", extras: ["twice"] },
+        { text: "How often do you play video games?", extras: ["does"] },
+        {
+          text: "How often does your teacher ride an airplane?",
+          extras: ["do"],
+        },
+        { text: "I clean the bathroom three times a month.", extras: ["once"] },
+        { text: "I call my friends twice a week.", extras: ["once"] },
+        { text: "My friend eats pizza once a week.", extras: ["eat"] },
+        { text: "My teacher drinks coffee every day.", extras: ["drink"] },
+        {
+          text: "I make paper airplanes four times a year.",
+          extras: ["twice"],
+        },
+        { text: "I go to a museum twice a year.", extras: ["once"] },
+        { text: "I use a computer once a day.", extras: ["twice"] },
+        { text: "How often do you eat sandwiches?", extras: ["does"] },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "How often do you read?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the matching English!",
+            faces: "text", // word cards, no pictures
+            cols: 4,
+            count: 8, // 8 random words from the pool of 14
+            // jpPrompt: true, // <- add this line to show ONLY the Japanese (no English voice)
+            items: WORDS,
+          },
+          {
+            type: "sentence",
+            label: "Round 2: Sentences",
+            en: "Tap the words to build the sentence! (One word is extra.)",
+            shuffle: true, // random order
+            count: 6, // 6 sentences from the pool of 12, never repeated
+            items: SENTENCES,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 20c Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 20c Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: Japanese to English review of units 16-19 (time words, past tense verbs, how often). 31 in the pool; 8 are picked at random each time. */
+      const WORDS = [
+        { id: "yesterday", label: "yesterday", jp: "昨日" },
+        { id: "tomorrow", label: "tomorrow", jp: "明日" },
+        { id: "2ago", label: "2 days ago", jp: "2日前" },
+        { id: "in4", label: "in 4 days", jp: "4日後" },
+        { id: "lastweek", label: "last week", jp: "先週" },
+        { id: "nextmonth", label: "next month", jp: "来月" },
+        { id: "lastyear", label: "last year", jp: "去年" },
+        { id: "weekend", label: "weekend", jp: "週末" },
+        { id: "ate", label: "ate", jp: "食べた" },
+        { id: "drank", label: "drank", jp: "飲んだ" },
+        { id: "drew", label: "drew", jp: "描いた" },
+        { id: "wentto", label: "went to", jp: "行った" },
+        { id: "did", label: "did", jp: "した" },
+        { id: "met", label: "met", jp: "会った" },
+        { id: "lost", label: "lost", jp: "負けた" },
+        { id: "won", label: "won", jp: "勝った" },
+        { id: "sat", label: "sat", jp: "座った" },
+        { id: "ran", label: "ran", jp: "走った" },
+        { id: "rode", label: "rode", jp: "乗った" },
+        { id: "played", label: "played", jp: "遊んだ" },
+        { id: "studied", label: "studied", jp: "勉強した" },
+        { id: "cleaned", label: "cleaned", jp: "掃除した" },
+        { id: "messaged", label: "messaged", jp: "メッセージを送った" },
+        { id: "closed", label: "closed", jp: "閉めた" },
+        { id: "relaxed", label: "relaxed", jp: "くつろいだ" },
+        { id: "oncew", label: "once a week", jp: "週に1回" },
+        { id: "twicem", label: "twice a month", jp: "月に2回" },
+        { id: "fouryear", label: "four times a year", jp: "年に4回" },
+        { id: "threeday", label: "three times a day", jp: "1日に3回" },
+        { id: "always", label: "always", jp: "いつも" },
+        { id: "never", label: "never", jp: "決して〜ない" },
+      ];
+
+      /* Round 2, part 1: spelling (3 of 6 words). every word gets one spare letter (extra: true). */
+      const SPELLING = [
+        { word: "evening", img: "evening.png" },
+        { word: "always", img: "always.png" },
+        { word: "never", img: "never.png" },
+        { word: "yesterday" },
+        { word: "tomorrow" },
+        { word: "weekend" },
+      ];
+
+      /* Round 2, part 2: sentence building. 12 in the pool, only 3 are used.
+         "extras" = the spare word that is not part of the sentence. */
+      const SENTENCES = [
+        { text: "What did you do last evening?", extras: ["does"] },
+        {
+          text: "I sometimes read a book at night.",
+          img: "read.png",
+          extras: ["never"],
+        },
+        {
+          text: "I never watch TV in the morning.",
+          img: "TV.png",
+          extras: ["always"],
+        },
+        {
+          text: "Are you going to play a board game?",
+          img: "play.png",
+          extras: ["is"],
+        },
+        { text: "She doesn't turn off the light at night.", extras: ["don't"] },
+        { text: "I'm not going to close the door.", extras: ["will"] },
+        { text: "They won the game last Sunday.", extras: ["win"] },
+        { text: "I lost my pencil three days ago.", extras: ["lose"] },
+        { text: "I read twice a week.", img: "read.png", extras: ["once"] },
+        { text: "What are you doing?", extras: ["do"] },
+        { text: "My mum usually drives a car.", extras: ["always"] },
+        { text: "We aren't watching TV.", extras: ["isn't"] },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review time!",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Read the Japanese. Tap the matching English!",
+            faces: "text", // word cards, no pictures
+            cols: 4,
+            count: 8, // 8 random words from the pool of 31
+            jpPrompt: true, // Japanese only, no English voice
+            items: WORDS,
+          },
+          {
+            type: "spell",
+            label: "Round 2: Spelling",
+            en: "Tap the letters to spell the word! (One letter is extra.)",
+            extra: true, // one unused letter in every word
+            shuffle: true,
+            count: 3, // 3 words from the pool of 6
+            items: SPELLING,
+          },
+          {
+            type: "sentence",
+            label: "Round 2: Sentences",
+            en: "Tap the words to build the sentence! (One word is extra.)",
+            shuffle: true, // random order
+            count: 3, // 3 sentences from the pool of 12, never repeated
+            items: SENTENCES,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

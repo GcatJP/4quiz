@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 20a Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 20a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: review pictures from units 11-15 (18 in the pool); 8 are picked at random each time. Picture is "images/<img>". */
+      const WORDS = [
+        { id: "morning", label: "in the morning", img: "morning.png" },
+        { id: "afternoon", label: "in the afternoon", img: "afternoon.png" },
+        { id: "evening", label: "in the evening", img: "evening.png" },
+        { id: "night", label: "at night", img: "night.png" },
+        { id: "sleep", label: "sleep", img: "sleep.png" },
+        { id: "gotobed", label: "go to bed", img: "gotobed.png" },
+        { id: "watch", label: "watch", img: "watch.png" },
+        { id: "read", label: "read", img: "read.png" },
+        { id: "eat", label: "eat", img: "eat.png" },
+        { id: "drink", label: "drink", img: "drink.png" },
+        { id: "always", label: "always", img: "always.png" },
+        { id: "usually", label: "usually", img: "usually.png" },
+        { id: "bring", label: "bring", img: "bring.png" },
+        { id: "pull", label: "pull", img: "pull.png" },
+        { id: "push", label: "push", img: "push.png" },
+        { id: "listen", label: "listen to", img: "listen.png" },
+        { id: "clean", label: "clean", img: "clean.png" },
+        { id: "make", label: "make", img: "make.png" },
+      ];
+
+      /* Round 2: review questions from units 11-19. 12 in the pool, 6 are asked (never repeated).
+         In each "answers" list the first one is correct; the buttons are shuffled. */
+      const QUESTIONS = [
+        {
+          q: "Are you sitting?",
+          answers: ["Yes, I am.", "Yes, I do.", "Yes, I did.", "Yes, I was."],
+          correct: 0,
+        },
+        {
+          q: "How often do you cook?",
+          answers: [
+            "I cook twice a week.",
+            "I cooked twice a week.",
+            "I'm cooking twice a week.",
+            "Yes, I do.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are you going to watch TV tonight?",
+          answers: ["Yes, I am.", "Yes, I do.", "Yes, I did.", "Yes, I was."],
+          correct: 0,
+        },
+        {
+          q: "What was the date yesterday?",
+          answers: [
+            "It was May fifth.",
+            "It is May fifth.",
+            "It will be May fifth.",
+            "It's on May fifth.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you take a bath every day?",
+          answers: ["Yes, I do.", "Yes, I am.", "Yes, I did.", "No, I can't."],
+          correct: 0,
+        },
+        {
+          q: "What did you do last Sunday?",
+          answers: [
+            "I went to the mountains.",
+            "I go to the mountains.",
+            "I'm going to the mountains.",
+            "Yes, I did.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What are you doing?",
+          answers: [
+            "I'm reading a book.",
+            "I read a book.",
+            "I reading a book.",
+            "Yes, I am.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Does he turn off the light at night?",
+          answers: [
+            "Yes, he does.",
+            "Yes, he is.",
+            "Yes, he did.",
+            "No, he don't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What are you going to do tomorrow?",
+          answers: [
+            "I'm going to visit my grandma.",
+            "I visited my grandma.",
+            "I'm visit my grandma.",
+            "Yes, I am.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How often does your teacher ride an airplane?",
+          answers: [
+            "My teacher rides an airplane once a year.",
+            "My teacher ride an airplane once a year.",
+            "My teacher rode an airplane once a year.",
+            "Yes, he does.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you use a tablet in the afternoon?",
+          answers: ["Yes, I do.", "Yes, I am.", "Yes, I did.", "No, I can't."],
+          correct: 0,
+        },
+        {
+          q: "Are you going to clean your room tonight?",
+          answers: [
+            "No, I'm not.",
+            "No, I don't.",
+            "No, I didn't.",
+            "No, I wasn't.",
+          ],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review time!",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 4,
+            count: 8, // picked at random from the pool
+            items: WORDS,
+          },
+          {
+            type: "choose",
+            label: "Round 2: Questions",
+            en: "Choose the right answer!",
+            count: 6, // 6 questions from the pool of 12, never repeated
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
