@@ -1106,3 +1106,35 @@ h1.page-title {
   font-size: clamp(1.2rem, 3.8dvh, 2.2rem);
   padding: clamp(8px, 1.8dvh, 14px) clamp(24px, 5dvh, 40px);
 }
+
+/* ============================================================
+   LONG SENTENCES: quiz.js adds tight / tighter / tightest to the
+   tiles when a sentence would not fit on the screen.
+   ============================================================ */
+.jumble.tight { gap: clamp(10px, 2.5dvh, 26px); }
+.jumble.tight .slots, .jumble.tight .pool { gap: clamp(8px, 1.2vw, 14px); }
+.jumble.tight .slot, .jumble.tight .tile {
+  height: clamp(44px, 8dvh, 72px);
+  font-size: clamp(1.1rem, 3.6dvh, 2rem);
+}
+.jumble.tight .slot { min-width: clamp(56px, 7vw, 90px); }
+.jumble.tight .tile { padding: 0 clamp(12px, 1.8vw, 24px); }
+
+.jumble.tighter { gap: clamp(6px, 1.6dvh, 16px); }
+.jumble.tighter .slots, .jumble.tighter .pool { gap: 6px; }
+.jumble.tighter .slot, .jumble.tighter .tile {
+  height: clamp(36px, 6dvh, 52px);
+  font-size: clamp(1rem, 2.8dvh, 1.5rem);
+}
+.jumble.tighter .slot { min-width: clamp(40px, 5vw, 64px); padding: 0 6px; }
+.jumble.tighter .tile { padding: 0 clamp(8px, 1.2vw, 16px); }
+
+.jumble.tightest { gap: 6px; }
+.jumble.tightest .slots, .jumble.tightest .pool { gap: 4px; }
+.jumble.tightest .slot, .jumble.tightest .tile {
+  height: 34px;
+  font-size: 1rem;
+  border-width: 2px;
+}
+.jumble.tightest .slot { min-width: 34px; padding: 0 4px; }
+.jumble.tightest .tile { padding: 0 8px; }

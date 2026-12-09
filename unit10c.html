@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 10c Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 10c Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: review pool from units 2-9 (22 pictures); 8 are picked at random each time. Picture is "images/<img>". */
+      const WORDS = [
+        { id: "plant", label: "a plant", img: "plant.png" },
+        { id: "river", label: "a river", img: "river.png" },
+        { id: "quiet", label: "quiet", img: "quiet.png" },
+        { id: "closed", label: "closed", img: "closed.png" },
+        { id: "sunny", label: "It's sunny", img: "sunny.png" },
+        { id: "cloudy", label: "It's cloudy", img: "cloudy.png" },
+        { id: "rainy", label: "It's rainy", img: "rainy.png" },
+        { id: "stormy", label: "It's stormy", img: "stormy.png" },
+        { id: "snowy", label: "It's snowy", img: "snowy.png" },
+        { id: "windy", label: "It's windy", img: "windy.png" },
+        { id: "call", label: "call", img: "call.png" },
+        { id: "work", label: "work", img: "work.png" },
+        { id: "carry", label: "carry", img: "carry.png" },
+        { id: "meet", label: "meet", img: "meet.png" },
+        { id: "blond", label: "blond hair", img: "blond.png" },
+        { id: "straight", label: "straight hair", img: "straight.png" },
+        { id: "blueeyes", label: "blue eyes", img: "blue-eyes.png" },
+        { id: "beard", label: "a beard", img: "beard.png" },
+        { id: "post", label: "a post office", img: "post.png" },
+        { id: "parking", label: "a parking lot", img: "parking-lot.png" },
+        { id: "between", label: "between", img: "between.png" },
+        { id: "nextto", label: "next to", img: "nextto.png" },
+      ];
+
+      /* Round 2, part 1: spelling (3 of 6 words). every word gets one spare letter (extra: true). */
+      const SPELLING = [
+        { word: "sunny", img: "sunny.png" },
+        { word: "water", img: "water.png" },
+        { word: "soap", img: "soap.png" },
+        { word: "pair", img: "pair.png" },
+        { word: "these" },
+        { word: "those" },
+      ];
+
+      /* Round 2, part 2: review questions. 12 in the pool, only 3 are asked (never repeated).
+         In each "answers" list the first one is correct; the buttons are shuffled. */
+      const QUESTIONS = [
+        {
+          q: "What season is it?",
+          answers: [
+            "It's winter.",
+            "I like winter.",
+            "It was winter.",
+            "Because it's cold.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Does he wear glasses?",
+          answers: [
+            "Yes, he does.",
+            "Yes, he is.",
+            "Yes, he wears.",
+            "No, he don't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Is your bag new?",
+          answers: [
+            "Yes, it is.",
+            "Yes, they are.",
+            "Yes, I am.",
+            "No, they aren't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How is the weather today?",
+          answers: [
+            "It is windy and cool.",
+            "It was windy and cool.",
+            "It will be windy and cool.",
+            "Because it's windy.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "When is your birthday?",
+          answers: [
+            "It's on August 5th.",
+            "It's on the table.",
+            "She's Sami.",
+            "With a tablet.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do you have short hair?",
+          answers: [
+            "Yes, I do.",
+            "Yes, I have.",
+            "Yes, I am.",
+            "No, I doesn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What's the matter with him?",
+          answers: [
+            "He has a headache.",
+            "He have a headache.",
+            "He likes a headache.",
+            "Yes, he does.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Where is the bus stop?",
+          answers: [
+            "It's between the bakery and the store.",
+            "It's a bus stop.",
+            "Yes, it is.",
+            "Because it's far.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What are they?",
+          answers: [
+            "They're penguins.",
+            "It's a penguin.",
+            "Yes, they are.",
+            "They're a penguin.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Do they like playing video games?",
+          answers: [
+            "Yes, they do.",
+            "Yes, they are.",
+            "Yes, they like.",
+            "No, they doesn't.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Why do you have a cold?",
+          answers: [
+            "Because it was cold and snowy yesterday.",
+            "I have a cold.",
+            "It was cold and snowy.",
+            "With a tissue.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Are you feeling better?",
+          answers: [
+            "Yes, thank you.",
+            "Yes, I do.",
+            "Because I stayed home.",
+            "It's sunny.",
+          ],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review time!",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 4,
+            count: 8, // picked at random from the pool
+            items: WORDS,
+          },
+          {
+            type: "spell",
+            label: "Round 2: Spelling",
+            en: "Tap the letters to spell the word! (One letter is extra.)",
+            extra: true, // one unused letter in every word
+            shuffle: true,
+            count: 3, // 3 words from the pool of 6
+            items: SPELLING,
+          },
+          {
+            type: "choose",
+            label: "Round 2: Questions",
+            en: "Choose the right answer!",
+            count: 3, // 3 questions from the pool of 12, never repeated
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

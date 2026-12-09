@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 7a Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 7 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* One round of questions: 16 in the pool, 8 are asked (never repeated).
+         In each "answers" list the first one is correct; the buttons are shuffled. */
+      const QUESTIONS = [
+        {
+          q: "Who is she?",
+          answers: [
+            "She's Sami.",
+            "It's a clock.",
+            "It's on January 1st.",
+            "Because it's delicious.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What is this?",
+          answers: [
+            "It's a clock.",
+            "She's Sami.",
+            "It's on January 1st.",
+            "With a tablet.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "When is New Year?",
+          answers: [
+            "It's on January 1st.",
+            "She's Sami.",
+            "It's on the table.",
+            "Because it's cold.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Where is the book?",
+          answers: [
+            "It's on the table.",
+            "It's on January 1st.",
+            "It's a clock.",
+            "With my book.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Why do you like pizza?",
+          answers: [
+            "Because it's delicious.",
+            "With a tablet and my book.",
+            "It's a pizza.",
+            "It's on the table.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How do you do your homework?",
+          answers: [
+            "With a tablet and my book.",
+            "Because it's delicious.",
+            "It's on the table.",
+            "She's Sami.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Who is sitting next to you?",
+          answers: [
+            "Kevin is.",
+            "It's on the table.",
+            "Because I like it.",
+            "With a pencil.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What is on the table?",
+          answers: [
+            "A clock is.",
+            "It's January 1st.",
+            "Because it's cold.",
+            "She's Sami.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "When is your birthday?",
+          answers: [
+            "It's on May 5th.",
+            "It's on the table.",
+            "She's Sami.",
+            "With a tablet.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Where is your mom?",
+          answers: [
+            "She's at home.",
+            "She's Sami.",
+            "Because it's winter.",
+            "It's on January 1st.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Why do you wear a coat in winter?",
+          answers: [
+            "Because it's cold.",
+            "With a tablet.",
+            "It's a coat.",
+            "It's on the table.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Why do people go to the hospital?",
+          answers: [
+            "Because they are sick.",
+            "On the table.",
+            "With a doctor.",
+            "She's Sami.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "How do you come to class?",
+          answers: [
+            "By bus.",
+            "Because I like it.",
+            "It's on the table.",
+            "She's Sami.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Who is he?",
+          answers: [
+            "He's Kevin.",
+            "It's a clock.",
+            "It's on January 1st.",
+            "On the table.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "What is that?",
+          answers: [
+            "It's a book.",
+            "He's Kevin.",
+            "It's on January 1st.",
+            "Because it's cold.",
+          ],
+          correct: 0,
+        },
+        {
+          q: "Where is the clock?",
+          answers: [
+            "It's on the wall.",
+            "It's on January 1st.",
+            "He's Kevin.",
+            "With a tablet.",
+          ],
+          correct: 0,
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Wh questions!",
+        steps: [
+          {
+            type: "choose",
+            label: "Questions",
+            en: "Choose the right answer!",
+            count: 8, // 8 questions from the pool of 16, never repeated
+            items: QUESTIONS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

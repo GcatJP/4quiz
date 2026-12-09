@@ -356,6 +356,17 @@ const Quiz = (() => {
     );
     ask();
   }
+  // long sentences: if the tiles do not fit on the screen, shrink them step by step
+  function fitJumble(box) {
+    const scr = box && box.closest(".screen");
+    if (!scr) return;
+    ["tight", "tighter", "tightest"].some((c) => {
+      if (scr.scrollHeight <= scr.clientHeight + 1) return true;
+      box.classList.add(c);
+      return false;
+    });
+  }
+
   // a random letter that is NOT in the word (the spare tile in spelling rounds: extra:true)
   function extraLetter(word) {
     const used = word.toLowerCase();
@@ -389,6 +400,7 @@ const Quiz = (() => {
           show();
         })
       );
+      fitJumble(bottom.firstChild);
       setTimeout(() => say(text), 300);
     };
     show();

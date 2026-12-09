@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 10b Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 10b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: review pool from units 2-9 (24 pictures); 8 are picked at random each time. Picture is "images/<img>". */
+      const WORDS = [
+        { id: "rainbow", label: "a rainbow", img: "rainbow.png" },
+        { id: "snail", label: "a snail", img: "snail.png" },
+        { id: "bridge", label: "a bridge", img: "bridge.png" },
+        { id: "open", label: "open", img: "open.png" },
+        { id: "scary", label: "scary", img: "scary.png" },
+        { id: "old", label: "old", img: "old.png" },
+        { id: "cool", label: "It's cool", img: "cool.png" },
+        { id: "hot", label: "It's hot", img: "hot4.png" },
+        { id: "cold", label: "It's cold", img: "cold4.png" },
+        { id: "foggy", label: "It's foggy", img: "foggy.png" },
+        { id: "humid", label: "It's humid", img: "humid.png" },
+        { id: "relax", label: "relax", img: "relax.png" },
+        { id: "practice", label: "practice", img: "practice.png" },
+        { id: "message", label: "message", img: "message.png" },
+        { id: "fix", label: "fix", img: "fix.png" },
+        { id: "wash", label: "wash", img: "wash.png" },
+        { id: "ponytail", label: "a ponytail", img: "ponytail.png" },
+        { id: "mustache", label: "a mustache", img: "mustache.png" },
+        { id: "short", label: "short hair", img: "short.png" },
+        { id: "bakery", label: "a bakery", img: "bakery.png" },
+        { id: "restaurant", label: "a restaurant", img: "restaurant.png" },
+        { id: "mall", label: "a shopping mall", img: "mall.png" },
+        { id: "behind", label: "behind", img: "behind.png" },
+        { id: "opposite", label: "opposite", img: "opposite.png" },
+      ];
+
+      /* Round 2: review sentence building. 12 in the pool, 6 are used.
+         "extras" = the spare word that is not part of the sentence. */
+      const SENTENCES = [
+        { text: "These are plants.", img: "plant.png", extras: ["is"] },
+        { text: "That is a rainbow.", img: "rainbow.png", extras: ["are"] },
+        { text: "My shoes are new.", img: "new.png", extras: ["is"] },
+        { text: "The dog is loud.", img: "loud.png", extras: ["are"] },
+        { text: "The windows are open.", img: "open.png", extras: ["is"] },
+        { text: "It was cold and snowy yesterday.", extras: ["is"] },
+        {
+          text: "Tomorrow it will be sunny and warm.",
+          img: "sunny.png",
+          extras: ["was"],
+        },
+        {
+          text: "I like relaxing at home.",
+          img: "relax.png",
+          extras: ["likes"],
+        },
+        {
+          text: "My sister likes painting.",
+          img: "paint.png",
+          extras: ["like"],
+        },
+        {
+          text: "She has long black hair and glasses.",
+          img: "glasses.png",
+          extras: ["have"],
+        },
+        {
+          text: "The bus stop is between the bakery and the store.",
+          img: "between.png",
+          extras: ["behind"],
+        },
+        {
+          text: "The post office is opposite the bakery.",
+          img: "post.png",
+          extras: ["behind"],
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review time!",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            faces: "image",
+            cols: 4,
+            count: 8, // picked at random from the pool
+            items: WORDS,
+          },
+          {
+            type: "sentence",
+            label: "Round 2: Sentences",
+            en: "Tap the words to build the sentence! (One word is extra.)",
+            shuffle: true, // random order
+            count: 6, // 6 sentences from the pool of 12, never repeated
+            items: SENTENCES,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
