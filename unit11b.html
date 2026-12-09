@@ -51,12 +51,23 @@
     <div id="app"></div>
     <script src="quiz.js"></script>
     <script>
-      /* Round 1: daily routine pictures (picture is "images/<img>") */
+      /* Round 1: daily routine pictures (picture is "images/<img>").
+         same: "light" = turn-on.png and turn-off.png are the same photo, so either card is accepted for either phrase. */
       const WORDS = [
         { id: "sleep", label: "sleep", img: "sleep.png" },
         { id: "read", label: "read a book", img: "read.png" },
-        { id: "turnoff", label: "turn off the light", img: "turn-off.png" },
-        { id: "turnon", label: "turn on the light", img: "turn-on.png" },
+        {
+          id: "turnoff",
+          label: "turn off the light",
+          img: "turn-off.png",
+          same: "light",
+        },
+        {
+          id: "turnon",
+          label: "turn on the light",
+          img: "turn-on.png",
+          same: "light",
+        },
         { id: "use", label: "use a tablet", img: "use.png" },
         { id: "gotobed", label: "go to bed", img: "gotobed.png" },
         { id: "puton", label: "put on my boots", img: "put-on.png" },

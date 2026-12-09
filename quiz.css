@@ -1176,3 +1176,45 @@ h1.page-title {
   padding: 0 10px;
   color: #214e57;
 }
+
+/* drag and drop with words on both rows (pill: "text"), e.g. present -> past tense */
+.dnd-words .dnd-q { height: clamp(60px, 12dvh, 110px); }
+.dnd-words .dnd-word {
+  font-size: clamp(1.2rem, 3.8dvh, 2.4rem);
+  line-height: 1.1;
+  text-align: center;
+}
+.dnd-words .dz { width: 100%; height: clamp(52px, 9dvh, 84px); }
+.dnd-words .dnd-pill,
+.dnd-words .dnd-pill.is-text {
+  width: clamp(120px, 15vw, 190px);
+  height: clamp(52px, 9dvh, 84px);
+  font-size: clamp(1rem, 3dvh, 1.7rem);
+  line-height: 1.1;
+  text-align: center;
+  padding: 0 8px;
+}
+.dnd-words .dz .dnd-pill.placed { width: 100%; height: 100%; }
+
+/* a space inside a spelling word (e.g. "went to") */
+.slot.gap-after { margin-right: clamp(14px, 2.6vw, 34px); }
+
+/* ============================================================
+   PICTURE / WORD ROUNDS: a wider prompt box so a phrase such as
+   "turn off the light" stays on one line (quiz.js shrinks the text
+   a little only if a phrase is still too long).
+   ============================================================ */
+.pick-screen .hero {
+  height: clamp(56px, 13dvh, 120px);
+  max-width: 16%;
+}
+.pick-screen .mid {
+  max-width: min(100%, 980px);
+}
+.pick-screen .prompt-word {
+  white-space: nowrap;
+  font-size: clamp(2.2rem, 9dvh, 4.5rem);
+}
+.pick-screen .prompt-word.prompt-jp-big {
+  font-size: clamp(1.8rem, 7dvh, 3.6rem);
+}

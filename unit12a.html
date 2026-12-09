@@ -51,18 +51,19 @@
     <div id="app"></div>
     <script src="quiz.js"></script>
     <script>
-      /* Round 1: the 10 verbs on page 50, with Japanese (kanji); 8 are picked at random each time */
+      /* Round 1: the 10 verbs on page 50. The Japanese is shown at the top and the English
+         words are in the boxes (no pictures); 8 are picked at random each time. */
       const WORDS = [
-        { id: "watch", label: "watch", img: "watch.png", jp: "見る" },
-        { id: "read", label: "read", img: "read.png", jp: "読む" },
-        { id: "do", label: "do", img: "do.png", jp: "する" },
-        { id: "eat", label: "eat", img: "eat.png", jp: "食べる" },
-        { id: "drink", label: "drink", img: "drink.png", jp: "飲む" },
-        { id: "cook", label: "cook", img: "cook.png", jp: "料理する" },
-        { id: "goto", label: "go to", img: "goto.png", jp: "行く" },
-        { id: "draw", label: "draw", img: "draw.png", jp: "描く" },
-        { id: "play", label: "play", img: "play.png", jp: "遊ぶ・する" },
-        { id: "borrow", label: "borrow", img: "borrow.png", jp: "借りる" },
+        { id: "watch", label: "watch", jp: "見る" },
+        { id: "read", label: "read", jp: "読む" },
+        { id: "do", label: "do", jp: "する" },
+        { id: "eat", label: "eat", jp: "食べる" },
+        { id: "drink", label: "drink", jp: "飲む" },
+        { id: "cook", label: "cook", jp: "料理する" },
+        { id: "goto", label: "go to", jp: "行く" },
+        { id: "draw", label: "draw", jp: "描く" },
+        { id: "play", label: "play", jp: "遊ぶ" },
+        { id: "borrow", label: "borrow", jp: "借りる" },
       ];
 
       /* Round 2: I / you sentences with am / are + verb-ing (page 51). 12 in the pool, 6 are used.
@@ -97,10 +98,11 @@
           {
             type: "pick",
             label: "Round 1",
-            en: "Listen and tap the picture!",
-            faces: "image",
+            en: "Read the Japanese. Tap the matching English!",
+            faces: "text", // English word cards, no pictures
             cols: 4,
             count: 8, // picked at random from the pool
+            jpPrompt: true, // Japanese only at the top (no English voice)
             items: WORDS,
           },
           {

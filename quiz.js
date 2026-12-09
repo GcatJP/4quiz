@@ -8,7 +8,8 @@
      spell          tap letters to spell a word         items: [{ word, img? }]
      colorSentence  build the question, then choose the answer sentence
      (spell also takes  extra:true  = one spare letter, shuffle:true, count:N)
-     (choose items take  say  and  full  = what is read aloud;  pick items take  say  and  jp  (pick step jpPrompt:true = Japanese word only, tap the picture; faces:"text" = word cards without pictures);  sentence items take  jp  = Japanese on top)
+     (choose items take  say  and  full  = what is read aloud;  pick items take  say  and  jp  (pick items take  same:"x"  = identical pictures, either card is accepted)
+     (drag step  pill:"text"  = word on top, text pill to drag (present -> past);  pick step jpPrompt:true = Japanese word only, tap the picture; faces:"text" = word cards without pictures);  sentence items take  jp  = Japanese on top)
      numbers        hear a number, tap it from 4 choices   { min, max, count }
    Every step also takes:  label, en, jp  (text on its intro screen)
    ============================================================ */
@@ -188,6 +189,7 @@ const Quiz = (() => {
     const slots = el("div", "slots");
     const pool = el("div", "pool");
     tokens.forEach(() => slots.append(el("div", "slot")));
+    (o.gaps || []).forEach((i) => slots.children[i] && slots.children[i].classList.add("gap-after"));
     let next = 0;
     let lock = false;
        const order = shuffleDifferent(tokens);
@@ -269,6 +271,7 @@ const Quiz = (() => {
       const all = st.items || st.colors;
     const colors = st.count ? shuffle(all).slice(0, st.count) : all;
     const s = screen();
+    s.classList.add("pick-screen"); // wide prompt box: the word stays on one line
     const h = hud(s, st.label, colors.length);
     let cur = null;
     const word = el("div", "prompt-word");
@@ -288,7 +291,7 @@ const Quiz = (() => {
       const front = el("div", "face front");
       const back = el("div", "face back");
       const img = el("img");
-      img.src = imgOf(c);
+      if (st.faces !== "text") img.src = imgOf(c); // word cards need no picture
       img.alt = c.label;
       if (st.faces === "text") {
         // word cards: the English text is on the front, a tick appears on the back
@@ -344,6 +347,7 @@ const Quiz = (() => {
         word.classList.remove("prompt-jp-big");
         if (cur.jp) word.append(el("div", "prompt-jp", cur.jp));
       }
+      fitWord(word, prompt);
       h.set(idx);
       cards.forEach((x) => x.b.classList.remove("gray"));
       locked = false;
@@ -352,13 +356,22 @@ const Quiz = (() => {
     cards.forEach(({ c, b }) =>
       b.addEventListener("click", () => {
         if (locked || b.classList.contains("done") || b.classList.contains("gray")) return;
-        if (c.id === cur.id) {
+        // same:"x" on two items = their pictures are identical, so either card is right for either word
+        const sameGroup = cur.same && c.same === cur.same;
+        if (c.id === cur.id || sameGroup) {
           locked = true;
           right++;
           b.classList.add("done");
+          if (c.id !== cur.id) {
+            // the other (identical) card was tapped: show the word that was asked on its back
+            const l = b.querySelector(".lbl");
+            if (l) l.textContent = cur.label;
+            const j = b.querySelector(".lbl-jp");
+            if (j) j.textContent = cur.jp || "";
+          }
           sfx.good();
           cheer();
-          say(c.say || c.label);
+          say(cur.say || cur.label);
           idx++;
           setTimeout(ask, 1400);
         } else {
@@ -371,6 +384,16 @@ const Quiz = (() => {
     );
     ask();
   }
+  // keep a long word or phrase on ONE line: shrink the text only if it does not fit the prompt box
+  function fitWord(word, box) {
+    word.style.fontSize = "";
+    const room = box.clientWidth - 150; // leave space for the speaker button
+    const need = word.scrollWidth;
+    if (room > 0 && need > room) {
+      word.style.fontSize = (parseFloat(getComputedStyle(word).fontSize) * room) / need + "px";
+    }
+  }
+
   // long sentences: if the tiles do not fit on the screen, shrink them step by step
   function fitJumble(box) {
     const scr = box && box.closest(".screen");
@@ -403,7 +426,13 @@ const Quiz = (() => {
       const it = items[i];
       h.set(i);
       const text = letters ? it.word : it.text;
-      const tokens = letters ? Array.from(text) : tokenize(text);
+      const tokens = letters ? Array.from(text).filter((c) => c.trim()) : tokenize(text);
+      // spaces in a spelling word ("went to") become a small gap between the boxes
+      const gaps = [];
+      if (letters) {
+        let n = 0;
+        Array.from(text).forEach((c) => (c.trim() ? n++ : gaps.push(n - 1)));
+      }
       const card = el("div", "prompt");
       if (it.img) card.append(blob(it));
       // jp: the Japanese sentence is shown on top and the English is NOT read aloud until it is built
@@ -412,7 +441,7 @@ const Quiz = (() => {
       if (st.caption) card.append(el("div", "prompt-cap", st.caption));
       mid.replaceChildren(card);
       bottom.replaceChildren(
-               jumble(tokens, { letters, finish: text, extras: it.extras || (letters && st.extra ? [extraLetter(text)] : undefined) }, () => {
+               jumble(tokens, { letters, gaps, finish: text, extras: it.extras || (letters && st.extra ? [extraLetter(text)] : undefined) }, () => {
           i++;
           show();
         })
@@ -502,7 +531,10 @@ const Quiz = (() => {
   function runDrag(st, done) {
     const items = draw(st);
     const topIsImg = st.top === "img";
+    // pill:"text" = word cards on top (it.text) and text pills to drag (it.pill), e.g. present -> past
+    const wordMode = st.pill === "text";
     const s = screen("dnd");
+    if (wordMode) s.classList.add("dnd-words");
     const h = hud(s, st.label, items.length);
     h.set(0);
     const sign = el("div", "prompt");
@@ -604,8 +636,9 @@ const Quiz = (() => {
 
     // bottom row: the pieces to drag, in random order
     shuffle(items).forEach((it) => {
-      const p = el("div", "wood dnd-pill" + (topIsImg ? " is-text" : " is-img"));
+      const p = el("div", "wood dnd-pill" + (topIsImg || wordMode ? " is-text" : " is-img"));
       if (topIsImg) p.textContent = it.text;
+      else if (wordMode) p.textContent = it.pill;
       else p.append(picture(it, "dnd-pimg"));
       p.dataset.id = it.id;
       p.addEventListener("pointerdown", (e) => begin(e, p, it));
