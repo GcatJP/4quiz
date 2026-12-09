@@ -1138,3 +1138,30 @@ h1.page-title {
 }
 .jumble.tightest .slot { min-width: 34px; padding: 0 4px; }
 .jumble.tightest .tile { padding: 0 8px; }
+
+/* ============================================================
+   JAPANESE TEXT (jp on picture cards and sentence prompts)
+   ============================================================ */
+.prompt-jp, .prompt-jp-big, .lbl-jp {
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Meiryo", system-ui, sans-serif;
+  font-weight: 700;
+}
+.prompt-jp {
+  font-size: 0.62em;
+  line-height: 1.2;
+  color: #3d8fa0;
+  margin-top: 2px;
+}
+.prompt-jp-big {
+  font-size: clamp(1.5rem, 5dvh, 3rem);
+  line-height: 1.35;
+  padding: 8px 14px;
+  text-align: center;
+  color: #214e57;
+}
+.face.back .lbl-jp {
+  font-size: clamp(0.9rem, 2.4dvh, 1.5rem);
+  line-height: 1.1;
+  text-align: center;
+  color: #3d8fa0;
+}

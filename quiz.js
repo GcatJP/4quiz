@@ -8,7 +8,7 @@
      spell          tap letters to spell a word         items: [{ word, img? }]
      colorSentence  build the question, then choose the answer sentence
      (spell also takes  extra:true  = one spare letter, shuffle:true, count:N)
-     (choose items take  say  and  full  = what is read aloud)
+     (choose items take  say  and  full  = what is read aloud;  pick items take  say  and  jp;  sentence items take  jp  = Japanese on top)
      numbers        hear a number, tap it from 4 choices   { min, max, count }
    Every step also takes:  label, en, jp  (text on its intro screen)
    ============================================================ */
@@ -273,7 +273,7 @@ const Quiz = (() => {
     let cur = null;
     const word = el("div", "prompt-word");
     const prompt = el("div", "prompt");
-    prompt.append(word, speaker(() => cur && cur.label));
+    prompt.append(word, speaker(() => cur && (cur.say || cur.label)));
     s.append(heroesRow(prompt).row);
 
     const grid = el("div", "gem-grid");
@@ -301,7 +301,7 @@ const Quiz = (() => {
         front.append(fimg);
         back.classList.add("labeled");
         img.onerror = () => (img.style.display = "none");
-        back.append(img, el("div", "lbl", c.label), tick());
+        back.append(img, el("div", "lbl", c.label), ...(c.jp ? [el("div", "lbl-jp", c.jp)] : []), tick());
       } else {
         // color boxes: flat color on the front, picture + tick on the back
         front.style.background = c.hex;
@@ -329,10 +329,11 @@ const Quiz = (() => {
       }
       cur = queue[idx];
       word.textContent = cur.label;
+      if (cur.jp) word.append(el("div", "prompt-jp", cur.jp));
       h.set(idx);
       cards.forEach((x) => x.b.classList.remove("gray"));
       locked = false;
-      setTimeout(() => say(cur.label), 300);
+      setTimeout(() => say(cur.say || cur.label), 300);
     };
     cards.forEach(({ c, b }) =>
       b.addEventListener("click", () => {
@@ -343,7 +344,7 @@ const Quiz = (() => {
           b.classList.add("done");
           sfx.good();
           cheer();
-          say(c.label);
+          say(c.say || c.label);
           idx++;
           setTimeout(ask, 1400);
         } else {
@@ -391,7 +392,9 @@ const Quiz = (() => {
       const tokens = letters ? Array.from(text) : tokenize(text);
       const card = el("div", "prompt");
       if (it.img) card.append(blob(it));
-      card.append(speaker(text));
+      // jp: the Japanese sentence is shown on top and the English is NOT read aloud until it is built
+      if (it.jp) card.append(el("div", "prompt-jp-big", it.jp));
+      else card.append(speaker(text));
       if (st.caption) card.append(el("div", "prompt-cap", st.caption));
       mid.replaceChildren(card);
       bottom.replaceChildren(
@@ -401,7 +404,7 @@ const Quiz = (() => {
         })
       );
       fitJumble(bottom.firstChild);
-      setTimeout(() => say(text), 300);
+      if (!it.jp) setTimeout(() => say(text), 300);
     };
     show();
   }

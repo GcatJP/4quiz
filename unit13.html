@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 13 Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 13 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* One round: the Japanese sentence is shown on top and the student builds it in English with always / usually / sometimes / never. 16 in the pool, 8 are used. The English is not read aloud until it is built.
+         "extras" = the spare word that is not part of the sentence. */
+      const SENTENCES = [
+        {
+          text: "I always drink milk.",
+          jp: "私はいつも牛乳を飲みます。",
+          extras: ["never"],
+        },
+        {
+          text: "I usually do homework.",
+          jp: "私はたいてい宿題をします。",
+          extras: ["sometimes"],
+        },
+        {
+          text: "I sometimes message my friends.",
+          jp: "私は時々友達にメッセージを送ります。",
+          extras: ["always"],
+        },
+        {
+          text: "I never watch TV.",
+          jp: "私は決してテレビを見ません。",
+          extras: ["usually"],
+        },
+        {
+          text: "I always take a bath.",
+          jp: "私はいつもお風呂に入ります。",
+          extras: ["never"],
+        },
+        {
+          text: "I usually ride a bike.",
+          jp: "私はたいてい自転車に乗ります。",
+          extras: ["sometimes"],
+        },
+        {
+          text: "I sometimes cook.",
+          jp: "私は時々料理をします。",
+          extras: ["usually"],
+        },
+        {
+          text: "My mum usually drives a car.",
+          jp: "母はたいてい車を運転します。",
+          extras: ["always"],
+        },
+        {
+          text: "I never go running.",
+          jp: "私は決して走りに行きません。",
+          extras: ["always"],
+        },
+        {
+          text: "I sometimes watch TV.",
+          jp: "私は時々テレビを見ます。",
+          extras: ["never"],
+        },
+        {
+          text: "My teacher sometimes rides a bike.",
+          jp: "先生は時々自転車に乗ります。",
+          extras: ["usually"],
+        },
+        {
+          text: "How often do you cook?",
+          jp: "どれくらいの頻度で料理をしますか。",
+          extras: ["does"],
+        },
+        {
+          text: "I always message my friends.",
+          jp: "私はいつも友達にメッセージを送ります。",
+          extras: ["never"],
+        },
+        {
+          text: "I usually cook.",
+          jp: "私はたいてい料理をします。",
+          extras: ["sometimes"],
+        },
+        {
+          text: "How often do you go running?",
+          jp: "どれくらいの頻度で走りに行きますか。",
+          extras: ["does"],
+        },
+        {
+          text: "My mum always cooks.",
+          jp: "母はいつも料理をします。",
+          extras: ["never"],
+        },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "How often do you cook?",
+        steps: [
+          {
+            type: "sentence",
+            label: "Sentences",
+            en: "Read the Japanese. Tap the English words to build the sentence! (One word is extra.)",
+            shuffle: true, // random order
+            count: 8, // 8 sentences from the pool of 16, never repeated
+            items: SENTENCES,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
