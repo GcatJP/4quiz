@@ -8,7 +8,7 @@
      spell          tap letters to spell a word         items: [{ word, img? }]
      colorSentence  build the question, then choose the answer sentence
      (spell also takes  extra:true  = one spare letter, shuffle:true, count:N)
-     (choose items take  say  and  full  = what is read aloud;  pick items take  say  and  jp;  sentence items take  jp  = Japanese on top)
+     (choose items take  say  and  full  = what is read aloud;  pick items take  say  and  jp  (pick step jpPrompt:true = Japanese word only, tap the picture);  sentence items take  jp  = Japanese on top)
      numbers        hear a number, tap it from 4 choices   { min, max, count }
    Every step also takes:  label, en, jp  (text on its intro screen)
    ============================================================ */
@@ -273,7 +273,9 @@ const Quiz = (() => {
     let cur = null;
     const word = el("div", "prompt-word");
     const prompt = el("div", "prompt");
-    prompt.append(word, speaker(() => cur && (cur.say || cur.label)));
+    // jpPrompt: show the Japanese word only (no English voice); the student taps the matching picture
+    prompt.append(word);
+    if (!st.jpPrompt) prompt.append(speaker(() => cur && (cur.say || cur.label)));
     s.append(heroesRow(prompt).row);
 
     const grid = el("div", "gem-grid");
@@ -328,12 +330,18 @@ const Quiz = (() => {
         return;
       }
       cur = queue[idx];
-      word.textContent = cur.label;
-      if (cur.jp) word.append(el("div", "prompt-jp", cur.jp));
+      if (st.jpPrompt && cur.jp) {
+        word.textContent = cur.jp;
+        word.classList.add("prompt-jp-big");
+      } else {
+        word.textContent = cur.label;
+        word.classList.remove("prompt-jp-big");
+        if (cur.jp) word.append(el("div", "prompt-jp", cur.jp));
+      }
       h.set(idx);
       cards.forEach((x) => x.b.classList.remove("gray"));
       locked = false;
-      setTimeout(() => say(cur.say || cur.label), 300);
+      if (!st.jpPrompt) setTimeout(() => say(cur.say || cur.label), 300);
     };
     cards.forEach(({ c, b }) =>
       b.addEventListener("click", () => {
