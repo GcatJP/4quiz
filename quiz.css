@@ -1165,3 +1165,14 @@ h1.page-title {
   text-align: center;
   color: #3d8fa0;
 }
+
+/* word cards without pictures (faces: "text") */
+.face.front .lbl-front {
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4.2dvh, 2.4rem);
+  line-height: 1.2;
+  text-align: center;
+  padding: 0 10px;
+  color: #214e57;
+}

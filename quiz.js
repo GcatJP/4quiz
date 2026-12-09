@@ -8,7 +8,7 @@
      spell          tap letters to spell a word         items: [{ word, img? }]
      colorSentence  build the question, then choose the answer sentence
      (spell also takes  extra:true  = one spare letter, shuffle:true, count:N)
-     (choose items take  say  and  full  = what is read aloud;  pick items take  say  and  jp  (pick step jpPrompt:true = Japanese word only, tap the picture);  sentence items take  jp  = Japanese on top)
+     (choose items take  say  and  full  = what is read aloud;  pick items take  say  and  jp  (pick step jpPrompt:true = Japanese word only, tap the picture; faces:"text" = word cards without pictures);  sentence items take  jp  = Japanese on top)
      numbers        hear a number, tap it from 4 choices   { min, max, count }
    Every step also takes:  label, en, jp  (text on its intro screen)
    ============================================================ */
@@ -290,7 +290,13 @@ const Quiz = (() => {
       const img = el("img");
       img.src = imgOf(c);
       img.alt = c.label;
-      if (st.faces === "image") {
+      if (st.faces === "text") {
+        // word cards: the English text is on the front, a tick appears on the back
+        front.style.background = "#fffdf0";
+        front.append(el("div", "lbl-front", c.label));
+        back.classList.add("labeled");
+        back.append(el("div", "lbl", c.label), ...(c.jp ? [el("div", "lbl-jp", c.jp)] : []), tick());
+      } else if (st.faces === "image") {
         // picture boxes: the picture is on the front, the word + tick on the back
         front.style.background = "#fffdf0";
         const fimg = el("img");

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#30b0c7" />
+    <title>Unit 16 Quiz | Adventure Island 4</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* Answer buttons: 4 answer buttons (2 x 2) must fit on screen without overflowing.
+         Characters and card are slimmer, and the answer grid shares the leftover
+         height equally; text size scales with the screen. */
+      .hero {
+        height: clamp(60px, 15dvh, 140px);
+      }
+      .heroes {
+        margin-bottom: 8px;
+      }
+      .prompt {
+        padding: 8px 18px;
+        gap: 6px 16px;
+      }
+      .round-btn {
+        width: clamp(44px, 7dvh, 60px);
+        height: clamp(44px, 7dvh, 60px);
+      }
+      .bottom {
+        align-items: stretch;
+      }
+      .pills {
+        align-self: stretch;
+        height: 100%;
+        max-width: 1000px;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: clamp(10px, 2dvh, 22px) clamp(12px, 2.4vw, 28px);
+      }
+      .pill {
+        min-height: 0;
+        padding: 6px 14px;
+        font-size: clamp(1.1rem, min(3.6dvh, 2.7vw), 2.1rem);
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 16 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      /* Round 1: Japanese to English. 24 time words from pages 64-65 are in the pool; 8 are picked at random each time. The Japanese is shown (no English voice) and the student taps the English word card. */
+      const WORDS = [
+        { id: "yesterday", label: "yesterday", jp: "昨日" },
+        { id: "today", label: "today", jp: "今日" },
+        { id: "tomorrow", label: "tomorrow", jp: "明日" },
+        { id: "2ago", label: "2 days ago", jp: "2日前" },
+        { id: "in2", label: "in 2 days", jp: "2日後" },
+        { id: "lastsun", label: "last Sunday", jp: "先週の日曜日" },
+        { id: "weekend", label: "weekend", jp: "週末" },
+        { id: "nextsat", label: "next Saturday", jp: "来週の土曜日" },
+        { id: "lastweek", label: "last week", jp: "先週" },
+        { id: "thisweek", label: "this week", jp: "今週" },
+        { id: "nextweek", label: "next week", jp: "来週" },
+        { id: "in2w", label: "in 2 weeks", jp: "2週間後" },
+        { id: "lastwed", label: "last Wednesday", jp: "先週の水曜日" },
+        { id: "nextwed", label: "next Wednesday", jp: "来週の水曜日" },
+        { id: "2mago", label: "2 months ago", jp: "2か月前" },
+        { id: "lastmonth", label: "last month", jp: "先月" },
+        { id: "thismonth", label: "this month", jp: "今月" },
+        { id: "nextmonth", label: "next month", jp: "来月" },
+        { id: "in5m", label: "in 5 months", jp: "5か月後" },
+        { id: "6yago", label: "6 years ago", jp: "6年前" },
+        { id: "lastyear", label: "last year", jp: "去年" },
+        { id: "thisyear", label: "this year", jp: "今年" },
+        { id: "nextyear", label: "next year", jp: "来年" },
+        { id: "in10y", label: "in 10 years", jp: "10年後" },
+      ];
+
+      /* Round 2: sentence building with date and time questions. 12 in the pool, 6 are used.
+         "extras" = the spare word that is not part of the sentence. */
+      const SENTENCES = [
+        { text: "What is the date today?", extras: ["was"] },
+        { text: "What will the date be tomorrow?", extras: ["is"] },
+        { text: "What was the date last Tuesday?", extras: ["will"] },
+        { text: "When is May?", extras: ["was"] },
+        { text: "What month was it 5 months ago?", extras: ["is"] },
+        { text: "What day will it be in 3 days?", extras: ["was"] },
+        { text: "When is your birthday?", extras: ["was"] },
+        { text: "Yesterday was Sunday.", extras: ["will"] },
+        { text: "Today is Monday.", extras: ["was"] },
+        { text: "Tomorrow will be Tuesday.", extras: ["is"] },
+        { text: "My birthday is next month.", extras: ["was"] },
+        { text: "I was in Japan last year.", extras: ["will"] },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "What is the date today?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Read the Japanese. Tap the matching English!",
+            faces: "text", // word cards, no pictures
+            cols: 4,
+            count: 8, // 8 random words from the pool of 24
+            jpPrompt: true, // Japanese only, no English voice
+            items: WORDS,
+          },
+          {
+            type: "sentence",
+            label: "Round 2: Sentences",
+            en: "Tap the words to build the sentence! (One word is extra.)",
+            shuffle: true, // random order
+            count: 6, // 6 sentences from the pool of 12, never repeated
+            items: SENTENCES,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
