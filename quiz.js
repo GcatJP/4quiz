@@ -296,9 +296,10 @@ const Quiz = (() => {
       if (st.faces === "text") {
         // word cards: the English text is on the front, a tick appears on the back
         front.style.background = "#fffdf0";
-        front.append(el("div", "lbl-front", c.label));
+               front.append(el("div", "lbl-front", st.cardJp && c.jp ? c.jp : c.label));
         back.classList.add("labeled");
-        back.append(el("div", "lbl", c.label), ...(c.jp ? [el("div", "lbl-jp", c.jp)] : []), tick());
+        if (st.cardJp && c.jp) back.append(el("div", "lbl", c.jp), tick());
+        else back.append(el("div", "lbl", c.label), ...(c.jp ? [el("div", "lbl-jp", c.jp)] : []), tick());
       } else if (st.faces === "image") {
         // picture boxes: the picture is on the front, the word + tick on the back
         front.style.background = "#fffdf0";
@@ -345,7 +346,7 @@ const Quiz = (() => {
       } else {
         word.textContent = cur.label;
         word.classList.remove("prompt-jp-big");
-        if (cur.jp) word.append(el("div", "prompt-jp", cur.jp));
+              if (cur.jp && st.promptJp !== false) word.append(el("div", "prompt-jp", cur.jp));
       }
       fitWord(word, prompt);
       h.set(idx);
